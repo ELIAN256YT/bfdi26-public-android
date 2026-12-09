@@ -39,6 +39,9 @@ class MobileControls extends FlxTypedSpriteGroup<FlxMobileInputManager>
 			case 'Pad-Duo':
 				virtualPad = new FlxVirtualPad(BOTH_FULL, NONE);
 				add(virtualPad);
+			case 'V-Style':
+				virtualPad = new FlxVirtualPad(V_STYLE, NONE);
+				add(virtualPad);
 			case 'Hitbox':
 				hitbox = new FlxHitbox();
 				add(hitbox);
