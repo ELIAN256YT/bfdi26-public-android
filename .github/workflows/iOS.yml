@@ -43,19 +43,18 @@ jobs:
 
       - name: Making ipa file
         run: |
-          brew install ldid
+          APP_DIR="export/release/ios/build/Release-iphoneos/BFDI26.app"
+          IPA_DIR="export/ipa"
 
-          cd export/release/ios/build/Release-iphoneos
-
-          ldid -S BFDI26.app/BFDI26
-
-          mkdir Payload
-          mv BFDI26.app Payload
-          zip -r BFDI26.ipa Payload
+          test -d "$APP_DIR"
+          mkdir -p "$IPA_DIR/Payload"
+          ditto "$APP_DIR" "$IPA_DIR/Payload/BFDI26.app"
+          cd "$IPA_DIR"
+          /usr/bin/zip -qry BFDI26.ipa Payload
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: BFDI26-iOS
-          path: export/release/ios/build/Release-iphoneos/*.ipa
+          path: export/ipa/BFDI26.ipa
           if-no-files-found: error
