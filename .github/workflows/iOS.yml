@@ -2,6 +2,9 @@ name: iOS Build
 
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build iOS
@@ -58,3 +61,12 @@ jobs:
           name: BFDI26-iOS
           path: export/ipa/BFDI26.ipa
           if-no-files-found: error
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-build-${{ github.run_number }}
+          name: BFDI26 iOS Build #${{ github.run_number }}
+          files: export/ipa/BFDI26.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
